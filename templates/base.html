@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Защита контента{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Система защиты текстового контента</h1>
+        <div class="nav">
+            {% if session.user_id %}
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('add_document_route') }}">➕ Добавить</a>
+                {% if session.user_id == 1 %}
+                    <a href="{{ url_for('admin_logs') }}">Логи</a>
+                    <a href="{{ url_for('admin_analyze') }}">Анализ</a>
+                    <a href="{{ url_for('admin_extract') }}">Извлечь ЦВЗ</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Выход ({{ session.username }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Вход</a>
+                <a href="{{ url_for('register') }}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <footer>
+        Дипломная работа — Анализ и реализация механизмов противодействия краже контента
+    </footer>
+</body>
+</html>

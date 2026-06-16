@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Мои документы</h2>
+        <a href="{{ url_for('add_document_route') }}" class="btn">➕ Добавить документ</a>
+    </div>
+    
+    {% if documents %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Дата создания</th>
+                    <th>Доступ</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc.id }}</td>
+                    <td>{{ doc.title }}{% if doc.user_id != session.user_id %} <span style="color: #888;">(чужой)</span>{% endif %}</td>
+                    <td>{{ doc.created_at }}</td>
+                    <td>{% if doc.is_public %}🌍 Публичный{% else %}🔒 Личный{% endif %}</td>
+                    <td>
+                        <a href="{{ url_for('view_document', doc_id=doc.id) }}" class="btn">Читать</a>
+                        {% if doc.user_id == session.user_id %}
+                            <form method="POST" action="{{ url_for('delete_document_route', doc_id=doc.id) }}" style="display: inline;" onsubmit="return confirm('Удалить документ?')">
+                                <button type="submit" class="btn btn-danger">Удалить</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>У вас пока нет документов. <a href="{{ url_for('add_document_route') }}">Добавьте первый документ</a></p>
+    {% endif %}
+</div>
+{% endblock %}

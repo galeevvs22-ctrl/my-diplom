@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Логи событий{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Логи событий (за последние 24 часа)</h2>
+    
+    {% if events %}
+        <table style="font-size: 0.9rem;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Пользователь</th>
+                    <th>Тип события</th>
+                    <th>Страница</th>
+                    <th>Данные</th>
+                    <th>Время</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.id }}</td>
+                    <td>{{ event.username }}</td>
+                    <td>{{ event.event_type }}</td>
+                    <td>{{ event.page_url | truncate(30) }}</td>
+                    <td>{{ event.additional_data | truncate(30) if event.additional_data else '-' }}</td>
+                    <td>{{ event.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Нет событий за последние 24 часа.</p>
+    {% endif %}
+</div>
+{% endblock %}

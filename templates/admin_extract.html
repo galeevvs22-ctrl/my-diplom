@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Извлечение водяного знака{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Извлечение водяного знака из подозрительного текста</h2>
+    
+    {% if result %}
+        <div class="alert alert-success">{{ result }}</div>
+    {% endif %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Документ-оригинал</label>
+            <select name="doc_id" class="form-control" required>
+                <option value="">Выберите документ...</option>
+                {% for doc in documents %}
+                    <option value="{{ doc.id }}">{{ doc.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Подозрительный текст</label>
+            <textarea name="suspicious_text" rows="10" class="form-control"></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Извлечь водяной знак</button>
+    </form>
+</div>
+{% endblock %}
